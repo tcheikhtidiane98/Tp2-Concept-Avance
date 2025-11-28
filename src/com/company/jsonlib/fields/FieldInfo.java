@@ -51,5 +51,5 @@ public abstract class FieldInfo {
     // Modifiable
     public abstract void fillField(Object instance, Object value);
 
-    protected abstract String toJson(Object instance);
+    public abstract String toJson(Object instance);
 }
