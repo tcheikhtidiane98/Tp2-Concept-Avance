@@ -1,0 +1,15 @@
+.
+├── DIAGRAMME_CLASSES.md
+├── GUIDE_UTILISATION.md
+├── README.md
+├── STRUCTURE_PROJET.txt
+├── compile.sh
+├── run_tests.sh
+├── src
+│   └── com
+│       └── company
+│           ├── jsonlib
+│           └── test
+└── test_result.md
+
+6 directories, 7 files
