@@ -22,7 +22,7 @@ public class ObjectTypeFieldInfo extends FieldInfo {
     }
 
     @Override
-    protected String toJson(Object instance) {
+    public String toJson(Object instance) {
         Object value = getValue(instance);
         if (value == null) {
             return "null";
