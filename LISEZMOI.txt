@@ -1,0 +1,244 @@
+================================================================================
+                  BIBLIOTHÈQUE JSON SERIALIZER/DESERIALIZER
+                            Projet INF1035 - UQTR
+================================================================================
+
+📦 PROJET PRÊT À L'EMPLOI - Importable directement dans votre IDE Java!
+
+================================================================================
+                              DÉMARRAGE RAPIDE
+================================================================================
+
+1. IMPORTER LE PROJET DANS VOTRE IDE:
+   
+   ┌─ IntelliJ IDEA ────────────────────────────────────────┐
+   │ File → Open → Sélectionner le dossier du projet       │
+   │ IntelliJ détectera automatiquement la configuration   │
+   └────────────────────────────────────────────────────────┘
+   
+   ┌─ Eclipse ──────────────────────────────────────────────┐
+   │ File → Import → Existing Projects into Workspace      │
+   │ Sélectionner le dossier racine du projet              │
+   └────────────────────────────────────────────────────────┘
+   
+   ┌─ NetBeans ─────────────────────────────────────────────┐
+   │ File → Open Project → Sélectionner le dossier         │
+   └────────────────────────────────────────────────────────┘
+   
+   ┌─ VS Code ──────────────────────────────────────────────┐
+   │ File → Open Folder → Sélectionner le dossier          │
+   │ (Installer l'Extension Pack for Java de Microsoft)    │
+   └────────────────────────────────────────────────────────┘
+
+2. EXÉCUTER LES TESTS:
+   
+   → Naviguer vers: src/com/company/test/MainClass.java
+   → Clic droit sur le fichier → Run 'MainClass.main()'
+   
+   OU en ligne de commande:
+   
+   ./build.sh    # Compiler
+   ./run.sh      # Exécuter les tests
+
+3. RÉSULTAT ATTENDU:
+   
+   ✓ 5 tests de sérialisation/désérialisation
+   ✓ Tous les tests doivent passer avec succès
+   ✓ Affichage: "TOUS LES TESTS SONT TERMINÉS AVEC SUCCÈS! ✓"
+
+================================================================================
+                           STRUCTURE DU PROJET
+================================================================================
+
+jsonlib/
+├── src/                                    ← CODE SOURCE
+│   └── com/company/
+│       ├── jsonlib/                        ← BIBLIOTHÈQUE JSON
+│       │   ├── JsonTool.java               • Classe principale
+│       │   ├── annotations/                • @FieldName, @Ignore
+│       │   ├── fields/                     • Gestion des types
+│       │   └── instrospectors/             • Sérialisation/Désérialisation
+│       └── test/                           ← TESTS ET EXEMPLES
+│           ├── CoursDTO.java               • DTO simple
+│           ├── StudentDTO.java             • DTO avec List
+│           ├── ProgramDTO.java             • DTO avec Array
+│           └── MainClass.java              • POINT D'ENTRÉE ★
+│
+├── bin/                                    ← Fichiers compilés (auto-généré)
+├── .idea/                                  ← Config IntelliJ IDEA
+├── .vscode/                                ← Config VS Code
+├── .settings/                              ← Config Eclipse
+│
+├── README.md                               ← Documentation principale
+├── IMPORTER_DANS_IDE.md                    ← Guide détaillé d'importation
+├── GUIDE_UTILISATION.md                    ← Exemples d'utilisation
+├── DIAGRAMME_CLASSES.md                    ← Architecture UML
+│
+├── build.sh                                ← Script de compilation
+├── run.sh                                  ← Script d'exécution
+└── clean.sh                                ← Script de nettoyage
+
+================================================================================
+                          FICHIERS IMPORTANTS
+================================================================================
+
+📌 POINT D'ENTRÉE DU PROGRAMME:
+   src/com/company/test/MainClass.java
+   
+   → C'est le fichier à exécuter pour lancer tous les tests
+
+📌 CLASSE PRINCIPALE DE LA BIBLIOTHÈQUE:
+   src/com/company/jsonlib/JsonTool.java
+   
+   → Contient les méthodes toJson() et toDTO()
+
+📌 DOCUMENTATION:
+   README.md                    • Vue d'ensemble complète
+   IMPORTER_DANS_IDE.md        • Instructions détaillées pour chaque IDE
+   GUIDE_UTILISATION.md        • Comment utiliser la bibliothèque
+   DIAGRAMME_CLASSES.md        • Architecture et design patterns
+
+================================================================================
+                      FONCTIONNALITÉS IMPLÉMENTÉES
+================================================================================
+
+✅ Sérialisation (Objet Java → JSON)
+   • Types primitifs (int, double, boolean, etc.)
+   • String avec échappement
+   • Objets imbriqués (récursif)
+   • Collections (List, Set)
+   • Arrays (T[])
+   
+✅ Désérialisation (JSON → Objet Java)
+   • Parsing JSON manuel (SANS bibliothèque externe)
+   • Création dynamique d'instances
+   • Support de tous les types ci-dessus
+   
+✅ Annotations
+   • @FieldName(override="nom") → Renommer un champ
+   • @Ignore → Exclure un champ
+   
+✅ Optimisations
+   • Système de cache pour éviter d'analyser 2x le même type
+   • API simple et intuitive
+
+================================================================================
+                        EXEMPLES D'UTILISATION
+================================================================================
+
+// 1. Créer un JsonTool
+JsonTool jsonTool = new JsonTool();
+
+// 2. Sérialiser un objet
+CoursDTO cours = new CoursDTO("INF1035", "POO", "Cours Java", 30);
+String json = jsonTool.toJson(cours);
+// → {"code":"INF1035","name":"POO","description":"Cours Java","maxStudents":30}
+
+// 3. Désérialiser un JSON
+String json = "{\"code\":\"INF1035\",\"name\":\"POO\"}";
+CoursDTO cours = jsonTool.toDTO(json, CoursDTO.class);
+
+// 4. Utiliser les annotations
+public class StudentDTO {
+    @FieldName(override = "prenom")  // Sera "prenom" dans le JSON
+    private String firstName;
+    
+    @Ignore  // Ne sera PAS dans le JSON
+    private String password;
+}
+
+================================================================================
+                            TESTS INCLUS
+================================================================================
+
+Le fichier MainClass.java contient 5 suites de tests:
+
+TEST 1 → Sérialisation/Désérialisation d'un objet simple
+TEST 2 → Test de l'annotation @FieldName
+TEST 3 → Test avec Collections (List)
+TEST 4 → Test avec Arrays
+TEST 5 → Test du système de cache
+
+Tous les tests sont automatiques et affichent des résultats détaillés.
+
+================================================================================
+                      CONFIGURATION REQUISE
+================================================================================
+
+• Java 17 ou supérieur
+• Un IDE Java (IntelliJ IDEA, Eclipse, NetBeans, VS Code)
+  OU
+• Terminal avec javac et java installés
+
+================================================================================
+                         COMPILATION MANUELLE
+================================================================================
+
+Si vous préférez compiler manuellement sans IDE:
+
+# Compiler
+cd src
+javac -d ../bin com/company/jsonlib/annotations/*.java \
+                com/company/jsonlib/fields/*.java \
+                com/company/jsonlib/instrospectors/*.java \
+                com/company/jsonlib/*.java \
+                com/company/test/*.java
+cd ..
+
+# Exécuter
+java -cp bin com.company.test.MainClass
+
+================================================================================
+                           SCRIPTS FOURNIS
+================================================================================
+
+./build.sh    → Compile tout le projet
+./run.sh      → Compile (si nécessaire) et exécute les tests
+./clean.sh    → Nettoie les fichiers compilés
+
+Tous les scripts sont exécutables et affichent des messages informatifs.
+
+================================================================================
+                        CONCEPTS OOP DÉMONTRÉS
+================================================================================
+
+✅ Abstraction       → Classes abstraites FieldInfo, Introspector
+✅ Héritage          → Hiérarchie de classes
+✅ Polymorphisme     → Méthodes abstraites redéfinies
+✅ Encapsulation     → Champs privés avec getters/setters
+✅ Composition       → JsonTool contient des Introspectors
+✅ Annotations       → @FieldName, @Ignore avec Reflection API
+✅ Generics          → Type paramétré <T>
+✅ Reflection        → Introspection dynamique des classes
+
+Patterns: Strategy, Template Method, Facade, Cache
+
+================================================================================
+                              SUPPORT
+================================================================================
+
+📖 Documentation complète:       README.md
+🚀 Guide d'importation IDE:      IMPORTER_DANS_IDE.md
+📚 Guide d'utilisation:           GUIDE_UTILISATION.md
+📊 Diagramme de classes:          DIAGRAMME_CLASSES.md
+
+Pour toute question, consultez d'abord la documentation fournie.
+
+================================================================================
+                          PROJET COMPLET ✅
+================================================================================
+
+✅ Code source complet (14 fichiers Java)
+✅ Compilation sans erreur
+✅ Tests fonctionnels (100% de réussite)
+✅ Documentation complète
+✅ Configuration IDE incluse (IntelliJ, Eclipse, VS Code, NetBeans)
+✅ Scripts de build automatiques
+✅ Prêt à être importé et exécuté
+✅ Conforme aux exigences du TP INF1035
+
+================================================================================
+
+                    🚀 BON DÉVELOPPEMENT! 🚀
+
+================================================================================
