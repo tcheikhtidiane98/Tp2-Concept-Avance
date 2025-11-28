@@ -9,10 +9,12 @@ import java.util.HashMap;
 public class JsonTool {
     // Permettra d'éviter d'analyser un type 2x.
     // stocker ici les types rencontrés
-    private HashMap<Class<?>, Introspector> introspectorHashMap;
+    private HashMap<Class<?>, SerialisationIntrospector> serialisationCache;
+    private HashMap<Class<?>, DesrialisationIntrospector> deserialisationCache;
 
     public JsonTool() {
-        introspectorHashMap = new HashMap<>();
+        serialisationCache = new HashMap<>();
+        deserialisationCache = new HashMap<>();
     }
 
     /**
@@ -29,12 +31,12 @@ public class JsonTool {
 
         // Vérifier si le type a déjà été analysé (cache)
         SerialisationIntrospector introspector;
-        if (introspectorHashMap.containsKey(objectType)) {
-            introspector = (SerialisationIntrospector) introspectorHashMap.get(objectType);
+        if (serialisationCache.containsKey(objectType)) {
+            introspector = serialisationCache.get(objectType);
         } else {
             // Créer un nouvel introspector et le mettre en cache
             introspector = new SerialisationIntrospector(o);
-            introspectorHashMap.put(objectType, introspector);
+            serialisationCache.put(objectType, introspector);
         }
 
         return introspector.toJson(o);
@@ -53,12 +55,12 @@ public class JsonTool {
 
         // Vérifier si le type a déjà été analysé (cache)
         DesrialisationIntrospector introspector;
-        if (introspectorHashMap.containsKey(toType)) {
-            introspector = (DesrialisationIntrospector) introspectorHashMap.get(toType);
+        if (deserialisationCache.containsKey(toType)) {
+            introspector = deserialisationCache.get(toType);
         } else {
             // Créer un nouvel introspector et le mettre en cache
             introspector = new DesrialisationIntrospector(toType);
-            introspectorHashMap.put(toType, introspector);
+            deserialisationCache.put(toType, introspector);
         }
 
         return introspector.toDTO(jsonString, toType);
@@ -68,13 +70,14 @@ public class JsonTool {
      * Vide le cache des introspectors
      */
     public void clearCache() {
-        introspectorHashMap.clear();
+        serialisationCache.clear();
+        deserialisationCache.clear();
     }
 
     /**
-     * Retourne la taille du cache
+     * Retourne la taille totale du cache
      */
     public int getCacheSize() {
-        return introspectorHashMap.size();
+        return serialisationCache.size() + deserialisationCache.size();
     }
 }
